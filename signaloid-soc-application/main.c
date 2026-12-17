@@ -176,7 +176,7 @@ writeOutputVariables(double * outputVariables, uint8_t count)
 
 #ifdef INCLUDE_FLIRAx5
 void
-handleFLIRAx5(uint16_t iterationCount)
+handleFLIRAx5(uint32_t iterationCount)
 {
 	double  inputVariables[kFLIRAx5InputVariableIndexMax];
 	double  outputVariables[kFLIRAx5OutputVariableIndexMax];
@@ -191,7 +191,7 @@ handleFLIRAx5(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kFLIRAx5InputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		FLIRAx5_calculateOutput(
 			&parameters,
@@ -209,7 +209,7 @@ handleFLIRAx5(uint16_t iterationCount)
 
 #ifdef INCLUDE_FlussoFLS110
 void
-handleFlussoFLS110(uint16_t iterationCount)
+handleFlussoFLS110(uint32_t iterationCount)
 {
 	double  inputVariables[kFlussoFLS110InputVariableIndexMax];
 	double  outputVariables[kFlussoFLS110OutputVariableIndexMax];
@@ -219,7 +219,7 @@ handleFlussoFLS110(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kFlussoFLS110InputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		FlussoFLS110_calculateOutput(
 			kFlussoFLS110OutputVariableIndexMax,
@@ -237,7 +237,7 @@ handleFlussoFLS110(uint16_t iterationCount)
 
 #ifdef INCLUDE_NXPMPX4100A
 void
-handleNXPMPX4100A(uint16_t iterationCount)
+handleNXPMPX4100A(uint32_t iterationCount)
 {
 	double  inputVariables[kNXPMPX4100AInputVariableIndexMax];
 	double  outputVariables[kNXPMPX4100AOutputVariableIndexMax];
@@ -247,7 +247,7 @@ handleNXPMPX4100A(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kNXPMPX4100AInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		NXPMPX4100A_calculateOutput(
 			inputVariables,
@@ -264,7 +264,7 @@ handleNXPMPX4100A(uint16_t iterationCount)
 
 #ifdef INCLUDE_NXPMPXx6250A
 void
-handleNXPMPXx6250A(uint16_t iterationCount)
+handleNXPMPXx6250A(uint32_t iterationCount)
 {
 	double  inputVariables[kNXPMPXx6250AInputVariableIndexMax];
 	double  outputVariables[kNXPMPXx6250AOutputVariableIndexMax];
@@ -274,7 +274,7 @@ handleNXPMPXx6250A(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kNXPMPXx6250AInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		NXPMPXx6250A_calculateOutput(
 			inputVariables,
@@ -291,7 +291,7 @@ handleNXPMPXx6250A(uint16_t iterationCount)
 
 #ifdef INCLUDE_SensirionSDP3x
 void
-handleSensirionSDP3x(uint16_t iterationCount)
+handleSensirionSDP3x(uint32_t iterationCount)
 {
 	double  inputVariables[kSensirionSDP3xInputVariableIndexMax];
 	double  outputVariables[kSensirionSDP3xOutputVariableIndexCalibratedSensorOutputMax];
@@ -301,7 +301,7 @@ handleSensirionSDP3x(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kSensirionSDP3xInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		SensirionSDP3x_calculateOutput(
 			kSensirionSDP3xOutputVariableIndexCalibratedSensorOutputMax,
@@ -319,7 +319,7 @@ handleSensirionSDP3x(uint16_t iterationCount)
 
 #ifdef INCLUDE_SensirionSDP8xx
 void
-handleSensirionSDP8xx(uint16_t iterationCount)
+handleSensirionSDP8xx(uint32_t iterationCount)
 {
 	double  inputVariables[kSensirionSDP8xxInputVariableIndexMax];
 	double  outputVariables[kSensirionSDP8xxOutputVariableIndexCalibratedSensorOutputMax];
@@ -329,7 +329,7 @@ handleSensirionSDP8xx(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kSensirionSDP8xxInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		SensirionSDP8xx_calculateOutput(
 			kSensirionSDP8xxOutputVariableIndexCalibratedSensorOutputMax,
@@ -347,7 +347,7 @@ handleSensirionSDP8xx(uint16_t iterationCount)
 
 #ifdef INCLUDE_SensirionSFM3100
 void
-handleSensirionSFM3100(uint16_t iterationCount)
+handleSensirionSFM3100(uint32_t iterationCount)
 {
 	double  inputVariables[kSensirionSFM3100InputVariableIndexMax];
 	double  outputVariables[kSensirionSFM3100OutputVariableIndexMax];
@@ -357,7 +357,7 @@ handleSensirionSFM3100(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kSensirionSFM3100InputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		SensirionSFM3100_calculateOutput(
 			inputVariables,
@@ -374,7 +374,7 @@ handleSensirionSFM3100(uint16_t iterationCount)
 
 #ifdef INCLUDE_SensirionSHT3xARP
 void
-handleSensirionSHT3xARP(uint16_t iterationCount)
+handleSensirionSHT3xARP(uint32_t iterationCount)
 {
 	double  inputVariables[kSensirionSHT3xARPInputVariableIndexMax];
 	double  outputVariables[kSensirionSHT3xARPOutputVariableIndexMax];
@@ -384,7 +384,7 @@ handleSensirionSHT3xARP(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kSensirionSHT3xARPInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		SensirionSHT3xARP_calculateOutput(
 			kSensirionSHT3xARPOutputVariableIndexMax,
@@ -402,7 +402,7 @@ handleSensirionSHT3xARP(uint16_t iterationCount)
 
 #ifdef INCLUDE_SensirionSHT4xI
 void
-handleSensirionSHT4xI(uint16_t iterationCount)
+handleSensirionSHT4xI(uint32_t iterationCount)
 {
 	double  inputVariables[kSensirionSHT4xIInputVariableIndexMax];
 	double  outputVariables[kSensirionSHT4xIOutputVariableIndexMax];
@@ -412,7 +412,7 @@ handleSensirionSHT4xI(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kSensirionSHT4xIInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		SensirionSHT4xI_calculateOutput(
 			kSensirionSHT4xIOutputVariableIndexMax,
@@ -430,7 +430,7 @@ handleSensirionSHT4xI(uint16_t iterationCount)
 
 #ifdef INCLUDE_TexasInstrumentsTMAG5253
 void
-handleTexasInstrumentsTMAG5253(uint16_t iterationCount)
+handleTexasInstrumentsTMAG5253(uint32_t iterationCount)
 {
 	double  inputVariables[kTexasInstrumentsTMAG5253InputVariableIndexMax];
 	double  outputVariables[kTexasInstrumentsTMAG5253OutputVariableIndexMax];
@@ -440,7 +440,7 @@ handleTexasInstrumentsTMAG5253(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kTexasInstrumentsTMAG5253InputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		TexasInstrumentsTMAG5253_calculateOutput(
 			inputVariables,
@@ -457,7 +457,7 @@ handleTexasInstrumentsTMAG5253(uint16_t iterationCount)
 
 #ifdef INCLUDE_TexasInstrumentsTMCS112x
 void
-handleTexasInstrumentsTMCS112x(uint16_t iterationCount)
+handleTexasInstrumentsTMCS112x(uint32_t iterationCount)
 {
 	double  inputVariables[kTexasInstrumentsTMCS112xInputVariableIndexMax];
 	double  outputVariables[kTexasInstrumentsTMCS112xOutputVariableIndexMax];
@@ -467,7 +467,7 @@ handleTexasInstrumentsTMCS112x(uint16_t iterationCount)
 
 	readInputVariables(inputVariables, kTexasInstrumentsTMCS112xInputVariableIndexMax);
 
-	for (uint16_t iteration = 0; iteration < iterationCount; iteration++)
+	for (uint32_t iteration = 0; iteration < iterationCount; iteration++)
 	{
 		TexasInstrumentsTMCS112x_calculateOutput(
 			inputVariables,
@@ -499,7 +499,7 @@ handleCommand(uint32_t commandRegisterValue)
 	 *	single iteration).
 	 */
 	const uint16_t  command         = (uint16_t) (commandRegisterValue & 0xFFFFu);
-	const uint16_t  iterationCount  = (uint16_t) ((commandRegisterValue >> 16) & 0xFFFFu) + 1;
+	const uint32_t  iterationCount  = ((commandRegisterValue >> 16) & 0xFFFFu) + 1;
 
 	if (command == kCalculateNoCommand)
 	{

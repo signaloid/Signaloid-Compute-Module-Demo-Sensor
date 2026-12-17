@@ -25,25 +25,23 @@
 import argparse
 import signal
 import sys
-import time
 from enum import IntEnum
 
 import argcomplete
 from app_helpers import (
-    C0Status,
-    SignaloidComputeModuleInterface,
+    InvalidCommandError,
+    benchmark_args,
     compute_module_args,
+    encode_command_register,
     init_compute_module,
     pack_floats,
     parse_output_buffer,
     parse_tolerance_value,
     print_output_values,
+    run_and_measure_device,
     sigint_handler,
+    write_benchmark_json,
 )
-from signaloid_utilities.c0microsd.interface import (
-    C0microSDSignaloidSoCInterface,
-)
-
 
 class Commands(IntEnum):
     CalculateNoCommand = 0
@@ -292,70 +290,6 @@ command_to_sensor_class: dict[str, type[SensorBaseClass]] = {
 }
 
 
-def encode_command_register(command_id: int, iterations: int) -> int:
-    """
-    Build the 32-bit value to write into the device's command register.
-
-    The lower 16 bits hold the conversion command id; the upper 16 bits
-    hold the benchmark iteration count, biased by one so that an upper
-    half of 0 still triggers a single kernel invocation on the device.
-    """
-    if not 1 <= iterations <= 0x10000:
-        raise ValueError(
-            f"iterations must be between 1 and 65536, got {iterations}"
-        )
-    if not 0 <= command_id <= 0xFFFF:
-        raise ValueError(f"command_id must fit in 16 bits, got {command_id}")
-
-    return ((iterations - 1) & 0xFFFF) << 16 | (command_id & 0xFFFF)
-
-
-class InvalidCommandError(RuntimeError):
-    """The device returned the Invalid command status."""
-
-
-def run_and_measure_device(
-    compute_module: SignaloidComputeModuleInterface,
-    command_value: int,
-    timeout: float = 5.0,
-) -> float:
-    """
-    Issue ``command_value`` to the device and return the elapsed time, in
-    seconds, between sending the command and observing the Done status.
-
-    After the measurement, the device is returned to the WaitingForCommand
-    state, mirroring the cleanup that ``calculate_command`` performs.
-    """
-    if isinstance(compute_module, C0microSDSignaloidSoCInterface):
-        send_command = compute_module.send_signaloid_soc_command
-        get_status = compute_module.get_signaloid_soc_status
-    else:
-        send_command = compute_module.set_command
-        get_status = compute_module.get_status
-
-    start_time = time.perf_counter()
-    send_command(command_value)
-    while True:
-        status = get_status()
-        if status == C0Status.Done:
-            break
-        if status == C0Status.InvalidCommand:
-            # Clear the command, so that the firmware waits for the next one.
-            send_command(Commands.CalculateNoCommand)
-            raise InvalidCommandError("Device returned 'Invalid command'.")
-        if (
-            status == C0Status.WaitingForCommand
-            and time.perf_counter() - start_time > timeout
-        ):
-            raise TimeoutError("Device blocked.")
-    end_time = time.perf_counter()
-
-    while get_status() != C0Status.WaitingForCommand:
-        send_command(Commands.CalculateNoCommand)
-
-    return end_time - start_time
-
-
 def parse_arguments(
     explicit_args: list[str] | None = None,
 ):
@@ -399,29 +333,12 @@ def parse_arguments(
         required=False,
     )
 
-    parser.add_argument(
-        "--benchmark",
-        default=False,
-        action="store_true",
-        help="Enable benchmarking mode. Measures and reports the "
-        "per-iteration device execution time from command issue until "
-        "status=Done.",
-    )
-
-    parser.add_argument(
-        "--iterations",
-        type=int,
-        default=20,
-        help="Number of times the conversion kernel is repeated on the device "
-        "for a single command. The value is encoded as (iterations - 1) "
-        "in the upper 16 bits of the command register. Default: 20",
-    )
+    benchmark_args(parser=parser)
 
     argcomplete.autocomplete(parser)
     args = parser.parse_args(explicit_args)
-
-    if args.iterations < 1 or args.iterations > 0x10000:
-        parser.error("--iterations must be between 1 and 65536 (inclusive).")
+    if args.benchmark_json is not None:
+        args.benchmark = True
 
     return args
 
@@ -474,6 +391,13 @@ def main(explicit_args: list[str] | None = None):
             f"total device time {device_time * 1000:.3f} ms, "
             f"per iteration {per_iteration_time * 1000:.4f} ms"
         )
+        if args.benchmark_json is not None:
+            write_benchmark_json(
+                path=args.benchmark_json,
+                command=args.command,
+                iterations=args.iterations,
+                seconds=device_time,
+            )
     else:
         print(f"Process time: {device_time*1000:.3f} ms")
 

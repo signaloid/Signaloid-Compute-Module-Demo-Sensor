@@ -297,7 +297,7 @@ To run all the example commands use the `make run-all` target of the top-level
 ### Usage
 
 ```sh
-usage: host_application.py [-h] -d DEVICE_PATH [-v {C0-microSD,C0-microSD+,C0-SD}] [-r] [-s] [--skip-printing-results] [--skip-plotting-results] [--benchmark] [--iterations ITERATIONS] command ...
+usage: host_application.py [-h] -d DEVICE_PATH [-v {C0-microSD,C0-microSD+,C0-SD}] [-r] [-s] [--skip-printing-results] [--skip-plotting-results] [--benchmark] [--iterations ITERATIONS] [--benchmark-json FILE] command ...
 
 Host application for the Signaloid C0 compute modules sensor conversion routine demo
 
@@ -329,12 +329,15 @@ options:
                         Skip printing the resulting Ux-Strings. Useful when benchmarking.
   --skip-plotting-results
                         Skip plotting the resulting Ux-Strings. Useful when benchmarking.
-  --benchmark           Enable benchmarking mode. Measures and reports the per-iteration
-                        device execution time from command issue until status=Done.
+  --benchmark           Enable benchmarking mode: run the kernel --iterations times on the device in
+                        one command, and report the time from issuing the command until status=Done,
+                        and per iteration.
   --iterations ITERATIONS
-                        Number of times the conversion kernel is repeated on the device
-                        for a single command. The value is encoded as (iterations - 1)
-                        in the upper 16 bits of the command register. Default: 20
+                        Number of times the device repeats the kernel for one command (1 to 65536).
+                        Default: 20
+  --benchmark-json FILE
+                        Also write the measurement (command, iterations, seconds from issuing the
+                        command until status=Done, UTC timestamp) as JSON to FILE. Implies --benchmark.
 ```
 
 ## Signaloid SoC application
@@ -430,6 +433,9 @@ defaults to 20.
 ```sh
 make bench-all ITERATIONS=100
 ```
+
+`--benchmark-json FILE` also writes the measurement as JSON, for scripts (see
+[python-host-application/README.md](python-host-application/README.md#benchmarking)).
 
 ### Windows (Git Bash)
 
