@@ -42,7 +42,8 @@ raw block reads and writes.
 | `--device-path                               | The Signaloid compute module device path                                                                               |
 | `--variant {C0-microSD, C0-microSD+, C0-SD}` | Hardware variant. Default: `C0-microSD+`.                                                                              |
 | `--benchmark`                                | Measure and report per-iteration device execution time from command issue until status is `Done`. Suppresses plotting. |
-| `--iterations N`                             | Repeat the conversion kernel `N` times on the device per command (1 to 65536). Default: 1.                             |
+| `--iterations N`                             | Repeat the conversion kernel `N` times on the device per command (1 to 65536). Default: 20.                            |
+| `--benchmark-json FILE`                      | Also write the measurement (command, iterations, seconds until `Done`, UTC timestamp) as JSON to `FILE`. Implies `--benchmark`. |
 | `--skip-printing-results`                    | Suppress printing.                                                                                                     |
 | `--skip-plotting-results`                    | Suppress plotting.                                                                                                     |
 
@@ -80,6 +81,17 @@ environment variables:
 ```sh
 DEVICE_PATH=/dev/disk4 VARIANT=C0-microSD+ ITERATIONS=100 ./run-all-demos.sh
 ```
+
+`--benchmark-json FILE` also writes the measurement as JSON, for scripts such as
+the benchmarking CI:
+
+```json
+{"command": "SensirionSHT3xARP", "iterations": 100, "seconds": 0.123456, "timestamp": "2026-12-16T21:00:00+00:00"}
+```
+
+The total device time includes a fixed cost per command of about 3 ms. To remove
+it rather than divide it by `N`, time a run of `N` iterations and one of 1 and
+take `(t(N) - t(1)) / (N - 1)`.
 
 ## Adding a sensor
 
